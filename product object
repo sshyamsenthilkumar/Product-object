@@ -1,0 +1,45 @@
+package Assignmentfiles;
+
+import java.util.List;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+
+public class Productspage {
+
+    WebDriver driver;
+
+    // Constructor
+    public Productspage(WebDriver driver) {
+        this.driver = driver;
+    }
+
+    // Locators
+    By productsTitle = By.className("title");
+    By productList = By.className("inventory_item");
+    By addToCartButtons = By.xpath("//button[text()='Add to cart']");
+    By cartIcon = By.id("shopping_cart_container");
+
+    // Actions / Methods
+
+    // Get Products page title
+    public String getProductsPageTitle() {
+        return driver.findElement(productsTitle).getText();
+    }
+
+    // Get number of products displayed
+    public int getProductsCount() {
+        List<WebElement> products = driver.findElements(productList);
+        return products.size();
+    }
+
+    // Add first product to cart
+    public void addFirstProductToCart() {
+        driver.findElements(addToCartButtons).get(0).click();
+    }
+
+    // Click on cart icon
+    public void clickCart() {
+        driver.findElement(productList).click();
+    }
+}
